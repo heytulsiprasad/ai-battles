@@ -1,0 +1,335 @@
+@import "tailwindcss";
+
+:root {
+  /* Neubrutalist Color Palette */
+  --electric-blue: #0066ff;
+  --coral: #ff6b6b;
+  --cream: #fff5e6;
+  --black: #000000;
+  --white: #ffffff;
+  --yellow: #ffec3d;
+  --mint: #98ff98;
+
+  /* Border thickness */
+  --border-thick: 4px;
+  --border-thin: 2px;
+
+  /* Shadow offset for buttons */
+  --shadow-offset: 4px;
+
+  /* Transition - snappy, no easing */
+  --transition-snappy: 100ms step-end;
+  --transition-fast: 150ms linear;
+}
+
+@theme inline {
+  --color-electric: var(--electric-blue);
+  --color-coral: var(--coral);
+  --color-cream: var(--cream);
+  --color-yellow: var(--yellow);
+  --color-mint: var(--mint);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--cream);
+  color: var(--black);
+  font-family: var(--font-mono), "IBM Plex Mono", monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* Display Typography */
+.font-display {
+  font-family: var(--font-display), "Bebas Neue", sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* Monospace Typography */
+.font-mono {
+  font-family: var(--font-mono), "IBM Plex Mono", monospace;
+}
+
+/* Brutalist Card */
+.brutal-card {
+  background: var(--white);
+  border: var(--border-thick) solid var(--black);
+  position: relative;
+}
+
+.brutal-card-blue {
+  background: var(--electric-blue);
+  color: var(--white);
+}
+
+.brutal-card-coral {
+  background: var(--coral);
+  color: var(--white);
+}
+
+.brutal-card-cream {
+  background: var(--cream);
+}
+
+.brutal-card-yellow {
+  background: var(--yellow);
+}
+
+.brutal-card-mint {
+  background: var(--mint);
+}
+
+/* Card Header - solid color block */
+.brutal-header {
+  background: var(--black);
+  color: var(--white);
+  padding: 8px 16px;
+  border-bottom: var(--border-thick) solid var(--black);
+  font-family: var(--font-display), "Bebas Neue", sans-serif;
+  font-size: 1.25rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.brutal-header-blue {
+  background: var(--electric-blue);
+  border-color: var(--black);
+}
+
+.brutal-header-coral {
+  background: var(--coral);
+  border-color: var(--black);
+}
+
+/* Brutalist Button */
+.brutal-btn {
+  background: var(--white);
+  border: var(--border-thick) solid var(--black);
+  padding: 8px 20px;
+  font-family: var(--font-mono), "IBM Plex Mono", monospace;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  position: relative;
+  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--black);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.brutal-btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--black);
+}
+
+.brutal-btn:active {
+  transform: translate(var(--shadow-offset), var(--shadow-offset));
+  box-shadow: 0 0 0 var(--black);
+}
+
+.brutal-btn-blue {
+  background: var(--electric-blue);
+  color: var(--white);
+}
+
+.brutal-btn-blue:hover {
+  background: var(--black);
+  color: var(--electric-blue);
+}
+
+.brutal-btn-coral {
+  background: var(--coral);
+  color: var(--white);
+}
+
+.brutal-btn-coral:hover {
+  background: var(--black);
+  color: var(--coral);
+}
+
+.brutal-btn-yellow {
+  background: var(--yellow);
+  color: var(--black);
+}
+
+.brutal-btn-yellow:hover {
+  background: var(--black);
+  color: var(--yellow);
+}
+
+/* Brutalist Input */
+.brutal-input {
+  background: var(--white);
+  border: var(--border-thick) solid var(--black);
+  padding: 10px 14px;
+  font-family: var(--font-mono), "IBM Plex Mono", monospace;
+  font-size: 14px;
+  outline: none;
+  transition: background var(--transition-fast);
+}
+
+.brutal-input:focus {
+  background: var(--yellow);
+}
+
+/* Brutalist Table */
+.brutal-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono), "IBM Plex Mono", monospace;
+}
+
+.brutal-table th {
+  background: var(--black);
+  color: var(--white);
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 12px;
+  border: var(--border-thin) solid var(--black);
+}
+
+.brutal-table td {
+  padding: 12px 16px;
+  border: var(--border-thin) solid var(--black);
+  background: var(--white);
+}
+
+.brutal-table tr:hover td {
+  background: var(--cream);
+}
+
+/* Status Badges */
+.brutal-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border: var(--border-thin) solid var(--black);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.brutal-badge-success {
+  background: var(--mint);
+}
+
+.brutal-badge-warning {
+  background: var(--yellow);
+}
+
+.brutal-badge-error {
+  background: var(--coral);
+  color: var(--white);
+}
+
+.brutal-badge-info {
+  background: var(--electric-blue);
+  color: var(--white);
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cream);
+  border: var(--border-thin) solid var(--black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--black);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--electric-blue);
+}
+
+/* Selection */
+::selection {
+  background: var(--electric-blue);
+  color: var(--white);
+}
+
+/* Data Display */
+.data-large {
+  font-family: var(--font-display), "Bebas Neue", sans-serif;
+  font-size: 3.5rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.data-medium {
+  font-family: var(--font-display), "Bebas Neue", sans-serif;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+/* Grid Breaking Element */
+.grid-breaker {
+  position: relative;
+  z-index: 10;
+}
+
+.grid-breaker::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  right: -8px;
+  bottom: -8px;
+  border: var(--border-thick) solid var(--black);
+  background: var(--yellow);
+  z-index: -1;
+}
+
+/* Ticker/Marquee Effect */
+@keyframes ticker {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker {
+  animation: ticker 20s linear infinite;
+}
+
+/* Stagger animations for list items */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.stagger-item {
+  animation: slideIn 150ms ease-out forwards;
+  opacity: 0;
+}
+
+/* Chart Bars */
+.chart-bar {
+  transition: height var(--transition-fast);
+}
+
+.chart-bar:hover {
+  filter: brightness(0.9);
+}

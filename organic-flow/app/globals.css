@@ -1,0 +1,591 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ORGANIC FLOW — Earth Palette & Custom Properties
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* Primary Earth Palette */
+  --terracotta: #c4704b;
+  --terracotta-light: #d4896a;
+  --terracotta-dark: #a85d3d;
+  --sage: #9caa8d;
+  --sage-light: #b5c4a7;
+  --sage-dark: #7a8b6d;
+  --cream: #f5f0e6;
+  --cream-warm: #f8f4eb;
+  --cream-dark: #e8e2d4;
+  --charcoal: #2d2d2d;
+  --charcoal-light: #4a4a4a;
+
+  /* Semantic Colors */
+  --background: var(--cream);
+  --foreground: var(--charcoal);
+  --accent: var(--terracotta);
+  --secondary: var(--sage);
+
+  /* Typography */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Source Sans 3", system-ui, sans-serif;
+
+  /* Spacing */
+  --section-padding: clamp(4rem, 10vw, 8rem);
+  --container-max: 1200px;
+
+  /* Transitions */
+  --ease-organic: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-slow: 800ms;
+  --duration-medium: 500ms;
+  --duration-fast: 300ms;
+}
+
+@theme inline {
+  --color-terracotta: var(--terracotta);
+  --color-sage: var(--sage);
+  --color-cream: var(--cream);
+  --color-charcoal: var(--charcoal);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   BASE STYLES
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cream);
+  color: var(--charcoal);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* Noise Texture Overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cream-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--sage);
+  border-radius: 100px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--sage-dark);
+}
+
+/* Selection */
+::selection {
+  background: var(--sage-light);
+  color: var(--charcoal);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   TYPOGRAPHY
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.display-xl {
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.display-lg {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.display-md {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 400;
+}
+
+.body-lg {
+  font-size: clamp(1.125rem, 2vw, 1.375rem);
+  line-height: 1.8;
+}
+
+.body-sm {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   KEYFRAME ANIMATIONS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Gentle Float - sine wave motion */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-12px) rotate(1deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(0deg);
+  }
+  75% {
+    transform: translateY(-18px) rotate(-1deg);
+  }
+}
+
+/* Slower Float Variant */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+  }
+  33% {
+    transform: translateY(-15px) translateX(8px);
+  }
+  66% {
+    transform: translateY(-8px) translateX(-5px);
+  }
+}
+
+/* Breathing Scale Pulse */
+@keyframes breathe {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+/* Rotate Slowly */
+@keyframes rotate-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Morph Blob Shape */
+@keyframes morph {
+  0%, 100% {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  }
+  25% {
+    border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+  }
+  50% {
+    border-radius: 50% 60% 30% 60% / 30% 50% 70% 50%;
+  }
+  75% {
+    border-radius: 60% 40% 60% 30% / 70% 40% 50% 60%;
+  }
+}
+
+/* Fade Slide Up - for scroll reveal */
+@keyframes fade-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Fade Slide In from sides */
+@keyframes fade-slide-left {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fade-slide-right {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Leaf Sway */
+@keyframes sway {
+  0%, 100% {
+    transform: rotate(-5deg) translateX(0);
+  }
+  50% {
+    transform: rotate(5deg) translateX(10px);
+  }
+}
+
+/* Parallax Scroll Layer */
+@keyframes parallax-drift {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-100px);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ANIMATION UTILITIES
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 8s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float 7s ease-in-out infinite;
+  animation-delay: -2s;
+}
+
+.animate-breathe {
+  animation: breathe 4s ease-in-out infinite;
+}
+
+.animate-rotate-slow {
+  animation: rotate-slow 30s linear infinite;
+}
+
+.animate-morph {
+  animation: morph 8s ease-in-out infinite;
+}
+
+.animate-sway {
+  animation: sway 4s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+/* Scroll Reveal Animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity var(--duration-slow) var(--ease-soft),
+              transform var(--duration-slow) var(--ease-soft);
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity var(--duration-slow) var(--ease-soft),
+              transform var(--duration-slow) var(--ease-soft);
+}
+
+.reveal-left.revealed {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity var(--duration-slow) var(--ease-soft),
+              transform var(--duration-slow) var(--ease-soft);
+}
+
+.reveal-right.revealed {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Stagger delays for children */
+.stagger-children > *:nth-child(1) { transition-delay: 0ms; }
+.stagger-children > *:nth-child(2) { transition-delay: 100ms; }
+.stagger-children > *:nth-child(3) { transition-delay: 200ms; }
+.stagger-children > *:nth-child(4) { transition-delay: 300ms; }
+.stagger-children > *:nth-child(5) { transition-delay: 400ms; }
+.stagger-children > *:nth-child(6) { transition-delay: 500ms; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ORGANIC SHAPES
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.blob {
+  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+}
+
+.blob-1 {
+  border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+}
+
+.blob-2 {
+  border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%;
+}
+
+.blob-3 {
+  border-radius: 40% 60% 60% 40% / 60% 40% 60% 40%;
+}
+
+/* Organic Image Container */
+.organic-image {
+  position: relative;
+  overflow: hidden;
+  border-radius: 60% 40% 55% 45% / 55% 45% 60% 40%;
+}
+
+.organic-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   BUTTONS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 2rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  border-radius: 100px;
+  border: none;
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-soft);
+}
+
+.btn-primary {
+  background: var(--terracotta);
+  color: var(--cream);
+}
+
+.btn-primary:hover {
+  background: var(--terracotta-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px -10px rgba(196, 112, 75, 0.5);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--charcoal);
+  border: 2px solid var(--charcoal);
+}
+
+.btn-secondary:hover {
+  background: var(--charcoal);
+  color: var(--cream);
+  transform: translateY(-2px);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--terracotta);
+  padding: 0.5rem 0;
+  border-radius: 0;
+  position: relative;
+}
+
+.btn-ghost::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--terracotta);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--duration-fast) var(--ease-soft);
+}
+
+.btn-ghost:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   WAVE DIVIDERS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.wave-divider {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: -1px 0;
+}
+
+.wave-divider path {
+  fill: var(--cream);
+}
+
+.wave-divider-sage path {
+  fill: var(--sage);
+}
+
+.wave-divider-terracotta path {
+  fill: var(--terracotta);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   DECORATIVE ELEMENTS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.leaf-decoration {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.dot-pattern {
+  background-image: radial-gradient(var(--sage) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+}
+
+/* Organic Line */
+.organic-line {
+  height: 3px;
+  background: var(--terracotta);
+  border-radius: 100px;
+  width: 60px;
+}
+
+/* Circle Decoration */
+.circle-deco {
+  width: 300px;
+  height: 300px;
+  border: 1px solid var(--sage);
+  border-radius: 50%;
+  position: absolute;
+  opacity: 0.3;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SECTION BACKGROUNDS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.bg-cream { background-color: var(--cream); }
+.bg-cream-warm { background-color: var(--cream-warm); }
+.bg-sage { background-color: var(--sage); }
+.bg-sage-light { background-color: var(--sage-light); }
+.bg-terracotta { background-color: var(--terracotta); }
+.bg-charcoal { background-color: var(--charcoal); }
+
+.text-cream { color: var(--cream); }
+.text-sage { color: var(--sage); }
+.text-terracotta { color: var(--terracotta); }
+.text-charcoal { color: var(--charcoal); }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   CONTAINER & LAYOUT
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 clamp(1.5rem, 5vw, 3rem);
+}
+
+.section {
+  padding: var(--section-padding) 0;
+  position: relative;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   CARDS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.card {
+  background: var(--cream-warm);
+  padding: 2rem;
+  border-radius: 24px;
+  transition: all var(--duration-medium) var(--ease-soft);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px -20px rgba(45, 45, 45, 0.15);
+}
+
+.card-organic {
+  background: var(--cream-warm);
+  padding: 2.5rem;
+  border-radius: 30% 70% 70% 30% / 30% 40% 60% 70%;
+  transition: all var(--duration-medium) var(--ease-soft);
+}
+
+.card-organic:hover {
+  border-radius: 70% 30% 30% 70% / 60% 70% 30% 40%;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   FORM ELEMENTS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.input {
+  width: 100%;
+  padding: 1rem 1.5rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  background: var(--cream-warm);
+  border: 2px solid transparent;
+  border-radius: 100px;
+  outline: none;
+  transition: all var(--duration-fast) var(--ease-soft);
+}
+
+.input:focus {
+  border-color: var(--sage);
+  box-shadow: 0 0 0 4px rgba(156, 170, 141, 0.2);
+}
+
+.input::placeholder {
+  color: var(--charcoal-light);
+  opacity: 0.6;
+}

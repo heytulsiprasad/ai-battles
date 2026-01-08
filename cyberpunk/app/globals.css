@@ -1,0 +1,673 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════
+   CYBERPUNK COMMAND CENTER - CSS FOUNDATION
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* Core Cyberpunk Palette */
+  --cyber-void: #0a0612;
+  --cyber-dark: #1a0a2e;
+  --cyber-purple: #2d1b4e;
+  --cyber-blue: #00d4ff;
+  --cyber-pink: #ff0080;
+  --cyber-yellow: #f0e130;
+  --cyber-green: #39ff14;
+  --cyber-orange: #ff6600;
+
+  /* Neon Intensities */
+  --neon-blue-glow: 0 0 5px #00d4ff, 0 0 10px #00d4ff, 0 0 20px #00d4ff, 0 0 40px #00d4ff;
+  --neon-pink-glow: 0 0 5px #ff0080, 0 0 10px #ff0080, 0 0 20px #ff0080, 0 0 40px #ff0080;
+  --neon-green-glow: 0 0 5px #39ff14, 0 0 10px #39ff14, 0 0 20px #39ff14;
+
+  /* Text Glows */
+  --text-glow-blue: 0 0 10px #00d4ff, 0 0 20px #00d4ff, 0 0 30px #00d4ff;
+  --text-glow-pink: 0 0 10px #ff0080, 0 0 20px #ff0080, 0 0 30px #ff0080;
+
+  /* Grid */
+  --grid-color: rgba(0, 212, 255, 0.03);
+  --grid-size: 50px;
+
+  /* Timing */
+  --flicker-speed: 0.1s;
+  --glitch-speed: 0.3s;
+}
+
+@theme inline {
+  --color-cyber-void: var(--cyber-void);
+  --color-cyber-dark: var(--cyber-dark);
+  --color-cyber-purple: var(--cyber-purple);
+  --color-cyber-blue: var(--cyber-blue);
+  --color-cyber-pink: var(--cyber-pink);
+  --color-cyber-yellow: var(--cyber-yellow);
+  --color-cyber-green: var(--cyber-green);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   BASE STYLES
+   ═══════════════════════════════════════════════════════════════ */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cyber-void);
+  color: #e0e0e0;
+  font-family: var(--font-share-tech), monospace;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  background: var(--cyber-void);
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cyber-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--cyber-blue), var(--cyber-pink));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cyber-pink);
+  box-shadow: var(--neon-pink-glow);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SCANLINE OVERLAY
+   ═══════════════════════════════════════════════════════════════ */
+
+.scanlines {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.03) 0px,
+    rgba(0, 0, 0, 0.03) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  animation: scanline-move 8s linear infinite;
+}
+
+.scanlines::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0, 212, 255, 0.02) 50%,
+    transparent 100%
+  );
+  animation: scanline-sweep 4s ease-in-out infinite;
+}
+
+@keyframes scanline-move {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 100px; }
+}
+
+@keyframes scanline-sweep {
+  0%, 100% { opacity: 0; transform: translateY(-100%); }
+  50% { opacity: 1; transform: translateY(100%); }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   GRID OVERLAY
+   ═══════════════════════════════════════════════════════════════ */
+
+.grid-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  background-image:
+    linear-gradient(var(--grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   GLITCH TEXT EFFECT
+   ═══════════════════════════════════════════════════════════════ */
+
+.glitch {
+  position: relative;
+  animation: glitch-skew 1s infinite linear alternate-reverse;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.glitch::before {
+  color: var(--cyber-pink);
+  animation: glitch-effect 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+  clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+  transform: translate(-2px, -2px);
+  opacity: 0.8;
+}
+
+.glitch::after {
+  color: var(--cyber-blue);
+  animation: glitch-effect 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) reverse both infinite;
+  clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+  transform: translate(2px, 2px);
+  opacity: 0.8;
+}
+
+@keyframes glitch-effect {
+  0% { transform: translate(0); }
+  20% { transform: translate(-3px, 3px); }
+  40% { transform: translate(-3px, -3px); }
+  60% { transform: translate(3px, 3px); }
+  80% { transform: translate(3px, -3px); }
+  100% { transform: translate(0); }
+}
+
+@keyframes glitch-skew {
+  0% { transform: skew(0deg); }
+  20% { transform: skew(0deg); }
+  21% { transform: skew(1deg); }
+  22% { transform: skew(0deg); }
+  80% { transform: skew(0deg); }
+  81% { transform: skew(-1deg); }
+  82% { transform: skew(0deg); }
+  100% { transform: skew(0deg); }
+}
+
+/* Subtle glitch for less important text */
+.glitch-subtle {
+  animation: glitch-subtle 2s infinite;
+}
+
+@keyframes glitch-subtle {
+  0%, 90%, 100% {
+    text-shadow: none;
+    transform: translate(0);
+  }
+  91% {
+    text-shadow: -2px 0 var(--cyber-pink), 2px 0 var(--cyber-blue);
+    transform: translate(1px, 0);
+  }
+  92% {
+    text-shadow: 2px 0 var(--cyber-pink), -2px 0 var(--cyber-blue);
+    transform: translate(-1px, 0);
+  }
+  93% {
+    text-shadow: none;
+    transform: translate(0);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CHROMATIC ABERRATION
+   ═══════════════════════════════════════════════════════════════ */
+
+.chromatic {
+  text-shadow:
+    -2px 0 var(--cyber-pink),
+    2px 0 var(--cyber-blue),
+    0 0 20px var(--cyber-blue);
+}
+
+.chromatic-hover {
+  transition: text-shadow 0.3s ease;
+}
+
+.chromatic-hover:hover {
+  text-shadow:
+    -4px 0 var(--cyber-pink),
+    4px 0 var(--cyber-blue),
+    0 0 30px var(--cyber-blue),
+    0 0 60px var(--cyber-pink);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   NEON GLOW EFFECTS
+   ═══════════════════════════════════════════════════════════════ */
+
+.neon-blue {
+  color: var(--cyber-blue);
+  text-shadow: var(--text-glow-blue);
+}
+
+.neon-pink {
+  color: var(--cyber-pink);
+  text-shadow: var(--text-glow-pink);
+}
+
+.neon-box-blue {
+  border: 1px solid var(--cyber-blue);
+  box-shadow:
+    var(--neon-blue-glow),
+    inset 0 0 20px rgba(0, 212, 255, 0.1);
+}
+
+.neon-box-pink {
+  border: 1px solid var(--cyber-pink);
+  box-shadow:
+    var(--neon-pink-glow),
+    inset 0 0 20px rgba(255, 0, 128, 0.1);
+}
+
+/* Flickering neon */
+.neon-flicker {
+  animation: neon-flicker 3s infinite;
+}
+
+@keyframes neon-flicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+    opacity: 1;
+    text-shadow: var(--text-glow-blue);
+  }
+  20%, 24%, 55% {
+    opacity: 0.8;
+    text-shadow: none;
+  }
+}
+
+.neon-flicker-pink {
+  animation: neon-flicker-pink 4s infinite;
+}
+
+@keyframes neon-flicker-pink {
+  0%, 18%, 22%, 25%, 53%, 57%, 100% {
+    opacity: 1;
+    text-shadow: var(--text-glow-pink);
+  }
+  20%, 24%, 55% {
+    opacity: 0.6;
+    text-shadow: 0 0 5px var(--cyber-pink);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CORNER BRACKETS (HUD CHROME)
+   ═══════════════════════════════════════════════════════════════ */
+
+.corner-brackets {
+  position: relative;
+}
+
+.corner-brackets::before,
+.corner-brackets::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-color: var(--cyber-blue);
+  border-style: solid;
+  border-width: 0;
+  opacity: 0.8;
+  transition: all 0.3s ease;
+}
+
+.corner-brackets::before {
+  top: -5px;
+  left: -5px;
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+
+.corner-brackets::after {
+  bottom: -5px;
+  right: -5px;
+  border-bottom-width: 2px;
+  border-right-width: 2px;
+}
+
+.corner-brackets:hover::before,
+.corner-brackets:hover::after {
+  width: 30px;
+  height: 30px;
+  border-color: var(--cyber-pink);
+  filter: drop-shadow(0 0 5px var(--cyber-pink));
+}
+
+/* Full corner brackets */
+.hud-panel {
+  position: relative;
+  background: rgba(26, 10, 46, 0.6);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+}
+
+.hud-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(90deg, var(--cyber-blue) 0%, transparent 30%, transparent 70%, var(--cyber-blue) 100%) top,
+    linear-gradient(90deg, var(--cyber-blue) 0%, transparent 30%, transparent 70%, var(--cyber-blue) 100%) bottom,
+    linear-gradient(180deg, var(--cyber-blue) 0%, transparent 30%, transparent 70%, var(--cyber-blue) 100%) left,
+    linear-gradient(180deg, var(--cyber-blue) 0%, transparent 30%, transparent 70%, var(--cyber-blue) 100%) right;
+  background-size: 100% 2px, 100% 2px, 2px 100%, 2px 100%;
+  background-repeat: no-repeat;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   DIAGONAL CUTS / SKEWED ELEMENTS
+   ═══════════════════════════════════════════════════════════════ */
+
+.diagonal-cut {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+}
+
+.diagonal-cut-reverse {
+  clip-path: polygon(20px 0, 100% 0, 100% 100%, 0 100%, 0 20px);
+}
+
+.skew-container {
+  transform: skewX(-2deg);
+}
+
+.skew-container > * {
+  transform: skewX(2deg);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PROGRESS BARS & LOADING STATES
+   ═══════════════════════════════════════════════════════════════ */
+
+.cyber-progress {
+  position: relative;
+  height: 8px;
+  background: rgba(0, 212, 255, 0.1);
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  overflow: hidden;
+}
+
+.cyber-progress::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: var(--progress, 0%);
+  background: linear-gradient(90deg, var(--cyber-blue), var(--cyber-pink));
+  box-shadow: 0 0 10px var(--cyber-blue), 0 0 20px var(--cyber-pink);
+  transition: width 1s ease;
+}
+
+.cyber-progress::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 10px,
+    rgba(0, 0, 0, 0.3) 10px,
+    rgba(0, 0, 0, 0.3) 12px
+  );
+}
+
+/* Animated loading bar */
+.cyber-loading {
+  position: relative;
+  height: 4px;
+  background: rgba(0, 212, 255, 0.1);
+  overflow: hidden;
+}
+
+.cyber-loading::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -50%;
+  height: 100%;
+  width: 50%;
+  background: linear-gradient(90deg, transparent, var(--cyber-blue), var(--cyber-pink), transparent);
+  animation: loading-slide 1.5s ease infinite;
+}
+
+@keyframes loading-slide {
+  0% { left: -50%; }
+  100% { left: 100%; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   TYPING EFFECT
+   ═══════════════════════════════════════════════════════════════ */
+
+.typing-cursor::after {
+  content: '▊';
+  animation: cursor-blink 1s step-end infinite;
+  color: var(--cyber-blue);
+  margin-left: 2px;
+}
+
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   DATA VISUALIZATION ELEMENTS
+   ═══════════════════════════════════════════════════════════════ */
+
+.data-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--cyber-blue);
+}
+
+.data-bar-fill {
+  flex: 1;
+  height: 6px;
+  background: rgba(0, 212, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.data-bar-fill::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: var(--value, 0%);
+  background: var(--cyber-blue);
+  box-shadow: 0 0 10px var(--cyber-blue);
+  transition: width 0.5s ease;
+}
+
+/* Circular progress */
+.circular-progress {
+  position: relative;
+  width: 60px;
+  height: 60px;
+}
+
+.circular-progress svg {
+  transform: rotate(-90deg);
+}
+
+.circular-progress circle {
+  fill: none;
+  stroke-width: 4;
+}
+
+.circular-progress .bg {
+  stroke: rgba(0, 212, 255, 0.1);
+}
+
+.circular-progress .progress {
+  stroke: var(--cyber-blue);
+  stroke-linecap: round;
+  stroke-dasharray: 157;
+  stroke-dashoffset: calc(157 - (157 * var(--percent, 0)) / 100);
+  filter: drop-shadow(0 0 6px var(--cyber-blue));
+  transition: stroke-dashoffset 1s ease;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   BUTTON STYLES
+   ═══════════════════════════════════════════════════════════════ */
+
+.cyber-button {
+  position: relative;
+  padding: 12px 30px;
+  background: transparent;
+  border: 2px solid var(--cyber-blue);
+  color: var(--cyber-blue);
+  font-family: var(--font-orbitron), sans-serif;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.cyber-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.cyber-button:hover {
+  background: rgba(0, 212, 255, 0.1);
+  box-shadow: var(--neon-blue-glow);
+  text-shadow: var(--text-glow-blue);
+}
+
+.cyber-button:hover::before {
+  left: 100%;
+}
+
+.cyber-button-pink {
+  border-color: var(--cyber-pink);
+  color: var(--cyber-pink);
+}
+
+.cyber-button-pink:hover {
+  background: rgba(255, 0, 128, 0.1);
+  box-shadow: var(--neon-pink-glow);
+  text-shadow: var(--text-glow-pink);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   UTILITY CLASSES
+   ═══════════════════════════════════════════════════════════════ */
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--cyber-blue), var(--cyber-pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.border-gradient {
+  border: 2px solid transparent;
+  background: linear-gradient(var(--cyber-dark), var(--cyber-dark)) padding-box,
+              linear-gradient(135deg, var(--cyber-blue), var(--cyber-pink)) border-box;
+}
+
+.bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  background-size: 100px 100px;
+  opacity: 0.02;
+  pointer-events: none;
+}
+
+/* Fade in animation */
+.fade-in {
+  animation: fadeIn 0.5s ease forwards;
+  opacity: 0;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+/* Stagger children */
+.stagger-children > * {
+  opacity: 0;
+  animation: slideUp 0.5s ease forwards;
+}
+
+.stagger-children > *:nth-child(1) { animation-delay: 0.1s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.2s; }
+.stagger-children > *:nth-child(3) { animation-delay: 0.3s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.4s; }
+.stagger-children > *:nth-child(5) { animation-delay: 0.5s; }
+.stagger-children > *:nth-child(6) { animation-delay: 0.6s; }
+.stagger-children > *:nth-child(7) { animation-delay: 0.7s; }
+.stagger-children > *:nth-child(8) { animation-delay: 0.8s; }
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Pulse animation */
+.pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Float animation */
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}

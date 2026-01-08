@@ -1,0 +1,456 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SWISS TYPOGRAPHIC SYSTEM
+   Pure form. Mathematical precision. Content as design.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* Monochrome palette - absolute contrast */
+  --black: #000000;
+  --white: #ffffff;
+  --gray-subtle: #f5f5f5;
+
+  /* Typography scale - extreme contrast */
+  --text-hero: clamp(4rem, 15vw, 12rem);
+  --text-display: clamp(2.5rem, 8vw, 6rem);
+  --text-headline: clamp(1.75rem, 4vw, 3rem);
+  --text-subhead: clamp(1.25rem, 2.5vw, 1.75rem);
+  --text-body: clamp(1rem, 1.25vw, 1.125rem);
+  --text-caption: clamp(0.75rem, 1vw, 0.875rem);
+  --text-micro: 0.6875rem;
+
+  /* Spacing system - generous whitespace */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 4rem;
+  --space-xl: 8rem;
+  --space-2xl: 12rem;
+
+  /* Grid */
+  --grid-gap: 2rem;
+  --grid-margin: clamp(1.5rem, 5vw, 6rem);
+
+  /* Typography refinements */
+  --leading-tight: 0.9;
+  --leading-snug: 1.1;
+  --leading-normal: 1.6;
+  --leading-relaxed: 1.8;
+
+  --tracking-tight: -0.03em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.1em;
+  --tracking-ultra: 0.25em;
+
+  /* Ruling lines */
+  --rule-weight: 1px;
+  --rule-weight-heavy: 3px;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-base: 300ms ease;
+  --transition-slow: 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   BASE RESET & FOUNDATION
+   ───────────────────────────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-sora), system-ui, sans-serif;
+  font-size: var(--text-body);
+  font-weight: 300;
+  line-height: var(--leading-normal);
+  letter-spacing: var(--tracking-normal);
+  color: var(--black);
+  background-color: var(--white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--black);
+  color: var(--white);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   READING PROGRESS INDICATOR
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background-color: var(--black);
+  z-index: 9999;
+  transition: width 50ms linear;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   SECTIONS & SCROLL SNAP
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.section {
+  min-height: 100vh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  padding: var(--grid-margin);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+
+.section--inverted {
+  background-color: var(--black);
+  color: var(--white);
+}
+
+.section--inverted ::selection {
+  background-color: var(--white);
+  color: var(--black);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   SWISS GRID CONTAINER
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.grid-container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--grid-gap);
+}
+
+.col-span-full { grid-column: 1 / -1; }
+.col-span-8 { grid-column: span 8; }
+.col-span-6 { grid-column: span 6; }
+.col-span-4 { grid-column: span 4; }
+.col-span-3 { grid-column: span 3; }
+.col-start-2 { grid-column-start: 2; }
+.col-start-3 { grid-column-start: 3; }
+.col-start-5 { grid-column-start: 5; }
+.col-start-7 { grid-column-start: 7; }
+
+@media (max-width: 768px) {
+  .col-span-8,
+  .col-span-6,
+  .col-span-4,
+  .col-span-3 {
+    grid-column: 1 / -1;
+  }
+  .col-start-2,
+  .col-start-3,
+  .col-start-5,
+  .col-start-7 {
+    grid-column-start: 1;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   TYPOGRAPHY CLASSES
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.text-hero {
+  font-size: var(--text-hero);
+  font-weight: 800;
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  text-transform: uppercase;
+}
+
+.text-display {
+  font-size: var(--text-display);
+  font-weight: 700;
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-tight);
+}
+
+.text-headline {
+  font-size: var(--text-headline);
+  font-weight: 600;
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-tight);
+}
+
+.text-subhead {
+  font-size: var(--text-subhead);
+  font-weight: 500;
+  line-height: var(--leading-normal);
+}
+
+.text-body {
+  font-size: var(--text-body);
+  font-weight: 300;
+  line-height: var(--leading-relaxed);
+}
+
+.text-caption {
+  font-size: var(--text-caption);
+  font-weight: 400;
+  line-height: var(--leading-normal);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+.text-micro {
+  font-size: var(--text-micro);
+  font-weight: 500;
+  line-height: var(--leading-normal);
+  letter-spacing: var(--tracking-ultra);
+  text-transform: uppercase;
+}
+
+/* Weight modifiers */
+.weight-100 { font-weight: 100; }
+.weight-200 { font-weight: 200; }
+.weight-300 { font-weight: 300; }
+.weight-400 { font-weight: 400; }
+.weight-500 { font-weight: 500; }
+.weight-600 { font-weight: 600; }
+.weight-700 { font-weight: 700; }
+.weight-800 { font-weight: 800; }
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   RULING LINES - The only structural decoration
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.rule {
+  width: 100%;
+  height: var(--rule-weight);
+  background-color: currentColor;
+  opacity: 0.2;
+}
+
+.rule--heavy {
+  height: var(--rule-weight-heavy);
+  opacity: 1;
+}
+
+.rule--vertical {
+  width: var(--rule-weight);
+  height: 100%;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   DATA DISPLAY ELEMENTS
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.data-number {
+  font-size: var(--text-hero);
+  font-weight: 100;
+  line-height: 1;
+  letter-spacing: var(--tracking-tight);
+}
+
+.data-label {
+  font-size: var(--text-caption);
+  font-weight: 400;
+  letter-spacing: var(--tracking-ultra);
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.data-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   HOVER EFFECTS - Minimal, text color only
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.hover-fade {
+  transition: opacity var(--transition-base);
+}
+
+.hover-fade:hover {
+  opacity: 0.5;
+}
+
+.hover-invert {
+  transition: color var(--transition-base), background-color var(--transition-base);
+  padding: 0.1em 0.2em;
+  margin: -0.1em -0.2em;
+}
+
+.hover-invert:hover {
+  color: var(--white);
+  background-color: var(--black);
+}
+
+.section--inverted .hover-invert:hover {
+  color: var(--black);
+  background-color: var(--white);
+}
+
+/* Link styling */
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: opacity var(--transition-fast);
+}
+
+a:hover {
+  opacity: 0.6;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   CHARACTER-BY-CHARACTER REVEAL ANIMATION
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.char-reveal {
+  display: inline-block;
+  overflow: hidden;
+}
+
+.char-reveal .char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(100%);
+  animation: charReveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes charReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Staggered delays generated via JS, but base timing */
+.char-reveal .char:nth-child(1) { animation-delay: 0.02s; }
+.char-reveal .char:nth-child(2) { animation-delay: 0.04s; }
+.char-reveal .char:nth-child(3) { animation-delay: 0.06s; }
+.char-reveal .char:nth-child(4) { animation-delay: 0.08s; }
+.char-reveal .char:nth-child(5) { animation-delay: 0.10s; }
+.char-reveal .char:nth-child(6) { animation-delay: 0.12s; }
+.char-reveal .char:nth-child(7) { animation-delay: 0.14s; }
+.char-reveal .char:nth-child(8) { animation-delay: 0.16s; }
+.char-reveal .char:nth-child(9) { animation-delay: 0.18s; }
+.char-reveal .char:nth-child(10) { animation-delay: 0.20s; }
+.char-reveal .char:nth-child(11) { animation-delay: 0.22s; }
+.char-reveal .char:nth-child(12) { animation-delay: 0.24s; }
+.char-reveal .char:nth-child(13) { animation-delay: 0.26s; }
+.char-reveal .char:nth-child(14) { animation-delay: 0.28s; }
+.char-reveal .char:nth-child(15) { animation-delay: 0.30s; }
+
+/* Line reveal for paragraphs */
+.line-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: lineReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes lineReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   NAVIGATION
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.nav {
+  position: fixed;
+  top: var(--grid-margin);
+  right: var(--grid-margin);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-xs);
+}
+
+.nav-item {
+  font-size: var(--text-micro);
+  font-weight: 500;
+  letter-spacing: var(--tracking-ultra);
+  text-transform: uppercase;
+  transition: opacity var(--transition-fast);
+}
+
+.nav-item:hover {
+  opacity: 0.5;
+}
+
+.nav-item--active {
+  position: relative;
+}
+
+.nav-item--active::after {
+  content: '';
+  position: absolute;
+  right: calc(100% + 0.5rem);
+  top: 50%;
+  width: 1rem;
+  height: 1px;
+  background-color: currentColor;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   SECTION NUMBER INDICATORS
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.section-number {
+  position: absolute;
+  top: var(--grid-margin);
+  left: var(--grid-margin);
+  font-size: var(--text-micro);
+  font-weight: 500;
+  letter-spacing: var(--tracking-ultra);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   WHITESPACE UTILITIES
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.mt-xs { margin-top: var(--space-xs); }
+.mt-sm { margin-top: var(--space-sm); }
+.mt-md { margin-top: var(--space-md); }
+.mt-lg { margin-top: var(--space-lg); }
+.mt-xl { margin-top: var(--space-xl); }
+
+.mb-xs { margin-bottom: var(--space-xs); }
+.mb-sm { margin-bottom: var(--space-sm); }
+.mb-md { margin-bottom: var(--space-md); }
+.mb-lg { margin-bottom: var(--space-lg); }
+.mb-xl { margin-bottom: var(--space-xl); }
+
+.gap-xs { gap: var(--space-xs); }
+.gap-sm { gap: var(--space-sm); }
+.gap-md { gap: var(--space-md); }
+.gap-lg { gap: var(--space-lg); }
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   TAILWIND THEME EXTENSIONS
+   ───────────────────────────────────────────────────────────────────────────── */
+
+@theme inline {
+  --color-background: var(--white);
+  --color-foreground: var(--black);
+  --font-sans: var(--font-sora), system-ui, sans-serif;
+}
