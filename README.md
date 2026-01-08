@@ -6,14 +6,14 @@ A collection of landing page designs showcasing different visual styles and UI a
 
 | Project | Description | Live Demo |
 |---------|-------------|-----------|
-| **Cyberpunk** | Neon-lit, futuristic cyberpunk aesthetic | [View Demo](https://cyberpunk-jbmdt6mft-tulsi-prasads-projects.vercel.app) |
-| **Dark Hero** | Bold, dark-themed hero section design | [View Demo](https://dark-hero-hz4xl1ztt-tulsi-prasads-projects.vercel.app) |
-| **Dashboard** | Clean, data-focused dashboard interface | [View Demo](https://dashboard-c65t855vj-tulsi-prasads-projects.vercel.app) |
-| **Luxury** | Elegant, premium luxury brand styling | [View Demo](https://luxury-k2n8qh16p-tulsi-prasads-projects.vercel.app) |
-| **Minimalist** | Simple, minimal design approach | [View Demo](https://minimalist-8tnucpkeb-tulsi-prasads-projects.vercel.app) |
-| **Organic Flow** | Natural, flowing organic shapes | [View Demo](https://organic-flow-7gmm8gnef-tulsi-prasads-projects.vercel.app) |
-| **Retro** | Vintage, nostalgic retro aesthetics | [View Demo](https://retro-thmmrho16-tulsi-prasads-projects.vercel.app) |
-| **Three-D** | 3D elements and depth effects | [View Demo](https://three-4ugyzoaps-tulsi-prasads-projects.vercel.app) |
+| **Cyberpunk** | Neon-lit, futuristic cyberpunk aesthetic | [View Demo](https://cyberpunk-delta.vercel.app) |
+| **Dark Hero** | Bold, dark-themed hero section design | [View Demo](https://dark-hero-three.vercel.app) |
+| **Dashboard** | Clean, data-focused dashboard interface | [View Demo](https://dashboard-phi-one-16.vercel.app) |
+| **Luxury** | Elegant, premium luxury brand styling | [View Demo](https://luxury-pi-six.vercel.app) |
+| **Minimalist** | Simple, minimal design approach | [View Demo](https://minimalist-mu.vercel.app) |
+| **Organic Flow** | Natural, flowing organic shapes | [View Demo](https://organic-flow-kohl.vercel.app) |
+| **Retro** | Vintage, nostalgic retro aesthetics | [View Demo](https://retro-sandy.vercel.app) |
+| **Three-D** | 3D elements and depth effects | [View Demo](https://three-d-mocha.vercel.app) |
 
 ## Tech Stack
 
